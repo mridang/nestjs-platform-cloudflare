@@ -91,3 +91,5 @@ export type {
   FastifyLikeInstance,
   FastifyLogger,
 } from './compat/fastify-compat.js';
+
+export type DotfilePolicy = "allow" | "deny";
