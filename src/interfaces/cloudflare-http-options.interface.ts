@@ -23,6 +23,7 @@ export interface CloudflareHttpOptions {
    * derived from the request URL.
    */
   hostname?: string;
+  port?: number;
 
   /**
    * Handler invoked when {@link CloudflareAdapter.listen} is called. On
