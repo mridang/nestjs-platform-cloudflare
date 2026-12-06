@@ -111,3 +111,7 @@ export class Worker1 {
     return "run";
   }
 }
+
+export interface Runner {
+  run(): string;
+}
