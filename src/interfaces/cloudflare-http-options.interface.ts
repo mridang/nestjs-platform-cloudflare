@@ -29,7 +29,6 @@ export interface CloudflareHttpOptions {
    * Handler invoked when {@link CloudflareAdapter.listen} is called. On
    * Workers there is no socket to bind, so this is purely informational.
    */
-  onListen?: (params: { hostname: string; port: number }) => void;
 }
 
 /**
