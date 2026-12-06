@@ -1044,7 +1044,7 @@ export class CloudflareAdapter extends AbstractHttpAdapter<
    * const adapter = CloudflareAdapter.create();
    * ```
    */
-  public static create(): CloudflareAdapter {
+  public create(): CloudflareAdapter {
     return new CloudflareAdapter();
   }
 
