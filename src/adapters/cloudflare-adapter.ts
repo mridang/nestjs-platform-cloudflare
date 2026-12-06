@@ -998,7 +998,7 @@ export class CloudflareAdapter extends AbstractHttpAdapter<
   CloudflareResponse
 > {
   /** Registered routes, indexed by HTTP method. */
-  private readonly buckets = new Map<string, Bucket>();
+  public readonly buckets = new Map<string, Bucket>();
 
   /** Registered middleware, each with the path pattern that gates it. */
   private readonly middleware: {
