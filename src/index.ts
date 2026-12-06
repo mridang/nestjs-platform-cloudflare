@@ -124,3 +124,7 @@ export enum Phase {
   End = 9,
   Pause,
 }
+
+export function pair<T>(value: T): T {
+  return value;
+}
