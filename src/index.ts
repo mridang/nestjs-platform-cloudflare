@@ -106,7 +106,7 @@ export class Base1 {
   }
 }
 
-export class Worker1 extends Base1 {
+export class Worker1 {
   run(): string {
     return "run";
   }
