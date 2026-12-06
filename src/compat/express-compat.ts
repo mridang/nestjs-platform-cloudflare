@@ -313,7 +313,7 @@ export interface CookieOptions {
   /** Whether to set the `HttpOnly` attribute. */
   httpOnly?: boolean;
   /** Relative lifetime in seconds (`Max-Age` attribute). */
-  maxAge?: number;
+  maxAge: number;
   /** `Path` attribute scoping the cookie (defaults to `/`). */
   path?: string;
   /** `SameSite` attribute; `true` maps to `Strict`. */
