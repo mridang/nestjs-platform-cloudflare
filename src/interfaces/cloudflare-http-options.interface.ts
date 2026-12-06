@@ -71,7 +71,7 @@ export interface CloudflareCorsOptions {
   /** Response headers exposed to the client (`Access-Control-Expose-Headers`). */
   exposedHeaders?: string | string[];
   /** Whether to set `Access-Control-Allow-Credentials: true`. */
-  credentials?: boolean;
+  credentials?: boolean | "include";
   vary?: boolean;
   /** Preflight cache lifetime in seconds (`Access-Control-Max-Age`). */
   maxAge?: number;
