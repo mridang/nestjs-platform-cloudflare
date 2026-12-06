@@ -217,7 +217,7 @@ export interface CloudflareResponse {
    * @param url - Target location.
    * @param statusCode - Redirect status code (defaults to 302).
    */
-  redirect(location: string, statusCode?: number): void;
+  redirect(location: string, statusCode?: number | string): void;
 
   /**
    * End the response, optionally with a final body, and settle.
