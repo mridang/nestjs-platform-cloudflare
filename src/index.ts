@@ -107,9 +107,7 @@ export class Base1 {
 }
 
 export abstract class Worker1 {
-  run(): string {
-    return "run";
-  }
+  abstract run(): string;
 }
 
 export interface Runner {
