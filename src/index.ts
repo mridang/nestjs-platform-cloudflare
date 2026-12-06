@@ -119,3 +119,8 @@ export class Util1 {
     return 1;
   }
 }
+
+export enum Phase {
+  Start,
+  End,
+}
