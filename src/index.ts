@@ -105,3 +105,9 @@ export class Base1 {
     return "pong";
   }
 }
+
+export class Worker1 {
+  run(): string {
+    return "run";
+  }
+}
