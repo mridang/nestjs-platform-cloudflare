@@ -22,7 +22,7 @@ export interface CloudflareHttpOptions {
    * Logical hostname to report for incoming requests when one cannot be
    * derived from the request URL.
    */
-  hostname?: string;
+  hostname: string;
   port?: number;
 
   /**
