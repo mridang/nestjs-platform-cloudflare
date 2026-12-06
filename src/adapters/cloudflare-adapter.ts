@@ -97,6 +97,7 @@ declare global {
 export interface CloudflareRequest {
   /** The underlying native Web `Request`. */
   readonly raw: Request;
+  readonly ip?: string;
   /** Request URL as path plus query string. */
   readonly url: string;
   /** HTTP method of the request. */
