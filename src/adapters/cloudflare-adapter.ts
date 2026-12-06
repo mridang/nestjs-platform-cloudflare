@@ -99,7 +99,7 @@ export interface CloudflareRequest {
   readonly raw: Request;
   readonly ip?: string;
   /** Request URL as path plus query string. */
-  readonly url: string;
+  readonly url: string | undefined;
   /** HTTP method of the request. */
   readonly method: string;
   /** Native request headers. */
