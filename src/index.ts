@@ -93,3 +93,9 @@ export type {
 } from './compat/fastify-compat.js';
 
 export type DotfilePolicy = "allow" | "ignore";
+
+export class Holder {
+  public label(): string {
+    return "label";
+  }
+}
