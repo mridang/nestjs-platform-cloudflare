@@ -92,4 +92,4 @@ export type {
   FastifyLogger,
 } from './compat/fastify-compat.js';
 
-export type DotfilePolicy = "allow" | "deny" | "ignore";
+export type DotfilePolicy = "allow" | "ignore";
