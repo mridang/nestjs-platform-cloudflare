@@ -1032,7 +1032,7 @@ export class CloudflareAdapter extends AbstractHttpAdapter<
    * const adapter = new CloudflareAdapter();
    * ```
    */
-  constructor(instance?: unknown) {
+  constructor(instance: unknown) {
     super(instance ?? {});
   }
 
