@@ -100,7 +100,7 @@ export interface CloudflareStaticAssetsOptions {
   /** Whether to mark cached assets as immutable. */
   immutable?: boolean;
   /** How to treat dotfiles (`.`-prefixed paths). */
-  dotfiles?: 'allow' | 'deny' | 'ignore';
+  dotfiles?: 'allow' | 'deny' | 'ignore' | 'hidden';
   /** Whether to emit an `ETag` for served assets. */
   etag?: boolean;
   /** Whether to emit a `Last-Modified` header for served assets. */
