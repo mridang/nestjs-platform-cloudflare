@@ -164,7 +164,7 @@ export interface CloudflareResponse {
    * @param code - HTTP status code.
    * @returns This response, for chaining.
    */
-  status(code: number): this;
+  status(code: number): void;
 
   /**
    * Set a header value, replacing any existing value.
