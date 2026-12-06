@@ -121,7 +121,6 @@ export class Util1 {
 }
 
 export enum Phase {
-  Start,
   End,
   Pause,
 }
