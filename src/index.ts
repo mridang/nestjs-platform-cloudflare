@@ -125,6 +125,6 @@ export enum Phase {
   Pause,
 }
 
-export function pair<T extends object>(value: T): T {
+export function pair<T extends object, U = string>(value: T): T {
   return value;
 }
