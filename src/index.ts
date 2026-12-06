@@ -99,3 +99,9 @@ export class Holder {
     return "label";
   }
 }
+
+export class Base1 {
+  ping(): string {
+    return "pong";
+  }
+}
