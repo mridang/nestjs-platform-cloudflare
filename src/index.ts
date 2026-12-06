@@ -113,3 +113,9 @@ export abstract class Worker1 {
 export interface Runner {
   run(): string;
 }
+
+export class Util1 {
+  static size(): number {
+    return 1;
+  }
+}
