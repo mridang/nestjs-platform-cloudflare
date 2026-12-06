@@ -115,7 +115,7 @@ export interface Runner {
 }
 
 export class Util1 {
-  static size(): number {
+  size(): number {
     return 1;
   }
 }
