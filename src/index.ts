@@ -95,7 +95,7 @@ export type {
 export type DotfilePolicy = "allow" | "ignore";
 
 export class Holder {
-  protected label(): string {
+  private label(): string {
     return "label";
   }
 }
