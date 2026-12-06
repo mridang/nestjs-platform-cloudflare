@@ -92,7 +92,7 @@ export interface CloudflareStaticAssetsOptions {
   /** URL path prefix under which assets are mounted. */
   prefix?: string;
   /** Index file name to serve for directory requests, or `false` to disable. */
-  index?: string | boolean;
+  index?: string;
   /** Whether to redirect directory requests lacking a trailing slash. */
   redirect?: boolean;
   /** Cache lifetime in milliseconds for served assets. */
