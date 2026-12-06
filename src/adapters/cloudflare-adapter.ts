@@ -1507,7 +1507,7 @@ export class CloudflareAdapter extends AbstractHttpAdapter<
    * await adapter.registerFastifyPlugin(myPlugin, { option: true });
    * ```
    */
-  public async registerFastifyPlugin<Options = Record<string, unknown>>(
+  public async registerFastifyPlugin<Options extends object = Record<string, unknown>>(
     plugin: FastifyPlugin<Options> | FastifyPluginAsync<Options>,
     opts?: Options,
   ): Promise<void> {
