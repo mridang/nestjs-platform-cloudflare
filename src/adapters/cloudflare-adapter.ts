@@ -1,5 +1,5 @@
 /**
- * @file Cloudflare Workers HTTP adapter that routes native Web requests through NestJS.
+ * @packageDocumentation Cloudflare Workers HTTP adapter that routes native Web requests through NestJS.
  */
 import { AbstractHttpAdapter } from '@nestjs/core';
 import { VERSION_NEUTRAL, VersioningType } from '@nestjs/common';
@@ -42,7 +42,7 @@ import type {
 } from '../compat/fastify-compat.js';
 
 /** Mirror of Nest's VersionValue (not re-exported from the package root). */
-type VersionValue =
+export type VersionValue =
   string | typeof VERSION_NEUTRAL | Array<string | typeof VERSION_NEUTRAL>;
 
 /**
@@ -249,7 +249,7 @@ export interface CloudflareResponse {
 }
 
 /** Accepted values of the `SameSite` cookie attribute. */
-type CookieSameSite = boolean | 'lax' | 'strict' | 'none';
+export type CookieSameSite = boolean | 'lax' | 'strict' | 'none';
 
 /** Attributes accepted by {@link CloudflareResponse.cookie}. */
 export interface CookieOptions {
@@ -461,10 +461,10 @@ type BufferedResponse = CloudflareResponse & {
 };
 
 /** A connect-style continuation callback; an error short-circuits the chain. */
-type Next = (err?: unknown) => void;
+export type Next = (err?: unknown) => void;
 
 /** A request handler in the adapter's internal `(req, res, next)` shape; error handlers also receive the error. */
-type Handler = (
+export type Handler = (
   req: CloudflareRequest,
   res: CloudflareResponse,
   next: Next,
