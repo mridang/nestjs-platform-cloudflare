@@ -37,6 +37,11 @@ export {
 export type {
   CloudflareRequest,
   CloudflareResponse,
+  Handler,
+  Next,
+  VersionValue,
+  CookieSameSite,
+  CookieOptions as CloudflareCookieOptions,
 } from './adapters/cloudflare-adapter.js';
 
 export type {
@@ -45,6 +50,8 @@ export type {
   CloudflareCorsOptions,
   CloudflareStaticAssetsOptions,
   CloudflareBodyParserOptions,
+  OriginMatcher,
+  OriginResolver,
 } from './interfaces/cloudflare-http-options.interface.js';
 
 export type { NestCloudflareApplication } from './interfaces/nest-cloudflare-application.interface.js';
@@ -63,6 +70,9 @@ export type {
   ExpressNextFunction,
   ExpressLikeApp,
   CookieOptions,
+  HeaderValue,
+  OptionalHeaderValue,
+  SameSiteValue,
   WrappedExpressMiddleware,
 } from './compat/express-compat.js';
 
@@ -90,4 +100,6 @@ export type {
   FastifyRouteOptions,
   FastifyLikeInstance,
   FastifyLogger,
+  FastifyHeaderInput,
+  OptionalHeaderValue as FastifyOptionalHeaderValue,
 } from './compat/fastify-compat.js';

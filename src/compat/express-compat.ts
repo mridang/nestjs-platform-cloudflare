@@ -4,13 +4,13 @@ import type {
 } from '../adapters/cloudflare-adapter.js';
 
 /** A single header value, or several values for a repeated header. */
-type HeaderValue = string | string[];
+export type HeaderValue = string | string[];
 
 /** A header value, or `undefined` when the header is absent. */
-type OptionalHeaderValue = HeaderValue | undefined;
+export type OptionalHeaderValue = HeaderValue | undefined;
 
 /** Values accepted by the `sameSite` cookie attribute, besides a boolean. */
-type SameSiteValue = 'lax' | 'strict' | 'none';
+export type SameSiteValue = 'lax' | 'strict' | 'none';
 
 /**
  * Express-compatible request object.
@@ -230,11 +230,15 @@ export interface ExpressCompatResponse {
   end(data?: unknown, encoding?: string): this;
 
   /**
-   * Redirect the client to a URL, optionally with a status code.
-   * @param url - Target URL (or status code when followed by `url`).
-   * @param status - Status code when the first argument is the URL position.
+   * Redirect the client to a URL.
+   * @param url - Target URL.
    */
   redirect(url: string): void;
+  /**
+   * Redirect the client to a URL with a status code.
+   * @param status - Status code for the redirect.
+   * @param url - Target URL.
+   */
   redirect(status: number, url: string): void;
 
   /**
@@ -893,7 +897,7 @@ export function createExpressResponse(
  * The chain-level `next` may carry an error so that a normal middleware's
  * `next(err)` can be routed forward to a downstream 4-arg error handler rather
  * than aborting the whole chain. The wrapped function therefore accepts an
- * optional incoming `err`, and is tagged with {@link isExpressErrorMiddleware}
+ * optional incoming `err`, and is tagged with `isExpressErrorMiddleware`
  * so the chain knows whether to feed it the propagated error.
  */
 export type WrappedExpressMiddleware = ((

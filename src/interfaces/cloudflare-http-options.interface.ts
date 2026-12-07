@@ -7,10 +7,10 @@
  * rather than a listening socket.
  */
 /** A single origin matcher: a string, a RegExp, or a list of either. */
-type OriginMatcher = string | RegExp | (string | RegExp)[];
+export type OriginMatcher = string | RegExp | (string | RegExp)[];
 
 /** A function that decides whether an origin is allowed, in either style. */
-type OriginResolver =
+export type OriginResolver =
   | ((origin: string) => boolean | string)
   | ((
       origin: string,

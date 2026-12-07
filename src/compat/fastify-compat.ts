@@ -4,10 +4,10 @@ import type {
 } from '../adapters/cloudflare-adapter.js';
 
 /** A header value, or `undefined` when the header is absent. */
-type OptionalHeaderValue = string | string[] | undefined;
+export type OptionalHeaderValue = string | string[] | undefined;
 
 /** A value accepted by `reply.header()`. */
-type FastifyHeaderInput = string | number | boolean;
+export type FastifyHeaderInput = string | number | boolean;
 
 /**
  * Fastify-compatible request object.
@@ -153,12 +153,17 @@ export interface FastifyCompatReply {
   type(contentType: string): this;
 
   /**
-   * Redirect the client to a URL, optionally with a status code.
-   * @param url - Target URL (or status code when followed by `url`).
-   * @param statusCode - Status code when the first argument is the URL position.
+   * Redirect the client to a URL.
+   * @param url - Target URL.
    * @returns This reply, for chaining.
    */
   redirect(url: string): this;
+  /**
+   * Redirect the client to a URL with a status code.
+   * @param statusCode - Status code for the redirect.
+   * @param url - Target URL.
+   * @returns This reply, for chaining.
+   */
   redirect(statusCode: number, url: string): this;
 
   /** Produce the framework's standard 404 Not Found response. */
