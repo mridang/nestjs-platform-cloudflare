@@ -1422,7 +1422,7 @@ export class CloudflareAdapter extends AbstractHttpAdapter<
    * fastify.addHook('onRequest', async (request, reply) => { ... });
    * ```
    */
-  public getFastifyInstance(): FastifyLikeInstance {
+  protected getFastifyInstance(): FastifyLikeInstance {
     const decorators: Record<string, unknown> = {};
     const requestDecorators: Record<string, unknown> = {};
     const replyDecorators: Record<string, unknown> = {};
