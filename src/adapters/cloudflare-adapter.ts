@@ -1784,14 +1784,14 @@ export class CloudflareAdapter extends AbstractHttpAdapter<
    * Read a response header value.
    * @param res - The adapter response.
    * @param name - Name of the response header to read.
-   * @returns The header value, or `null` if absent.
+   * @returns The header value, or `undefined` if absent.
    * @example
    * ```ts
    * const type = adapter.getHeader(res, 'content-type');
    * ```
    */
-  public getHeader(res: CloudflareResponse, name: string): string | null {
-    return res.headers.get(name);
+  public getHeader(res: CloudflareResponse, name: string): string | undefined {
+    return res.headers.get(name) ?? undefined;
   }
 
   /**
