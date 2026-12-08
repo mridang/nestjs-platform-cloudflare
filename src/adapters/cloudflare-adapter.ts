@@ -1762,7 +1762,7 @@ export class CloudflareAdapter extends AbstractHttpAdapter<
    * adapter.end(res, 'done');
    * ```
    */
-  public end(res: CloudflareResponse, message?: string): void {
+  public end(res: CloudflareResponse, message: string): void {
     res.end(message);
   }
 
