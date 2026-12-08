@@ -23,12 +23,6 @@ export interface CloudflareHttpOptions {
    * derived from the request URL.
    */
   hostname?: string;
-
-  /**
-   * Handler invoked when {@link CloudflareAdapter.listen} is called. On
-   * Workers there is no socket to bind, so this is purely informational.
-   */
-  onListen?: (params: { hostname: string; port: number }) => void;
 }
 
 /**
