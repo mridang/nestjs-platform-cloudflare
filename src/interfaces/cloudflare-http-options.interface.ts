@@ -64,14 +64,14 @@ export interface CloudflareCorsOptions {
   allowedHeaders?: string | string[];
   /** Response headers exposed to the client (`Access-Control-Expose-Headers`). */
   exposedHeaders?: string | string[];
-  /** Whether to set `Access-Control-Allow-Credentials: true`. */
-  credentials?: boolean;
   /** Preflight cache lifetime in seconds (`Access-Control-Max-Age`). */
   maxAge?: number;
   /** Accepted for parity; the adapter answers preflight requests directly. */
   preflightContinue?: boolean;
   /** Status code returned for a successful preflight (defaults to 204). */
   optionsSuccessStatus?: number;
+  /** Whether to set `Access-Control-Allow-Credentials: true`. */
+  credentials?: boolean;
 }
 
 /**
