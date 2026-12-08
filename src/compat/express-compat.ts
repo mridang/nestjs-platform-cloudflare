@@ -1035,7 +1035,6 @@ export function wrapExpressMiddleware(
 /**
  * Minimal Express-like application object for middleware that registers itself
  * via `app.use()` (or the HTTP verb methods) rather than being passed inline.
- * Returned by {@link CloudflareAdapter.getExpressApp}.
  */
 export interface ExpressLikeApp {
   /** Mount middleware globally or under a path prefix. */

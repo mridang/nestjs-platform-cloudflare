@@ -3,11 +3,7 @@
  */
 import { AbstractHttpAdapter } from '@nestjs/core';
 import { VERSION_NEUTRAL, VersioningType } from '@nestjs/common';
-import {
-  wrapExpressMiddleware,
-  createExpressRequest,
-  createExpressResponse,
-} from '../compat/express-compat.js';
+import { wrapExpressMiddleware } from '../compat/express-compat.js';
 import {
   wrapFastifyHook,
   wrapFastifyPlugin,
@@ -19,7 +15,6 @@ import {
 import type {
   ExpressMiddleware,
   ExpressErrorMiddleware,
-  ExpressLikeApp,
 } from '../compat/express-compat.js';
 import type { VersioningOptions, RequestMethod } from '@nestjs/common';
 import type {
@@ -483,19 +478,6 @@ export type Handler = (
  * ```
  */
 function isHandler(value: unknown): value is Handler {
-  return typeof value === 'function';
-}
-
-/**
- * Tells whether a value passed to `app.use()` can be called as Express middleware.
- * @param value - The argument of `use`.
- * @returns True when the value is a function.
- * @example
- * ```ts
- * isExpressMiddleware(helmet()); // true
- * ```
- */
-function isExpressMiddleware(value: unknown): value is ExpressMiddleware {
   return typeof value === 'function';
 }
 
@@ -987,9 +969,8 @@ function buildRouteHandler(
  * ```
  *
  * The adapter also mirrors the Express/Fastify compatibility surface of the
- * reference Deno adapter via {@link CloudflareAdapter.useExpressMiddleware},
- * {@link CloudflareAdapter.getExpressApp}, {@link CloudflareAdapter.useFastifyHook}
- * and friends.
+ * reference Deno adapter via {@link CloudflareAdapter.useExpressMiddleware}
+ * and {@link CloudflareAdapter.useFastifyHook} and friends.
  */
 export class CloudflareAdapter extends AbstractHttpAdapter<
   CloudflareHttpServer | undefined,
@@ -1395,106 +1376,6 @@ export class CloudflareAdapter extends AbstractHttpAdapter<
     } else {
       // Without a middleware argument there is nothing to register.
     }
-  }
-
-  /**
-   * Create an Express-like app instance for middleware that expects `app.use()`.
-   *
-   * Some Express middleware require an Express app instance; this returns a
-   * compatible shim that routes registrations through the adapter.
-   * @returns An Express-like app whose routes and middleware are registered on this adapter.
-   * @example
-   * ```ts
-   * const adapter = new CloudflareAdapter();
-   * const expressApp = adapter.getExpressApp();
-   * expressApp.use(session({ secret: 'keyboard cat' }));
-   * ```
-   */
-  public getExpressApp(): ExpressLikeApp {
-    const settings: Record<string, unknown> = {};
-
-    const registerRoute = (
-      method: RouteRegistrar,
-      path: string,
-      handlers: ExpressMiddleware[],
-    ): void => {
-      // eslint-disable-next-line functional/no-loop-statements -- registers each handler in order
-      for (const handler of handlers) {
-        method.call(this, path, async (req, res) => {
-          await handler(
-            createExpressRequest(req),
-            createExpressResponse(res),
-            () => {},
-          );
-        });
-      }
-    };
-
-    const app: ExpressLikeApp = {
-      locals: {},
-      settings,
-
-      use: (...args: unknown[]): void => {
-        if (args.length === 1 && isExpressMiddleware(args[0])) {
-          this.useExpressMiddleware(args[0]);
-        } else if (
-          args.length === 2 &&
-          typeof args[0] === 'string' &&
-          isExpressMiddleware(args[1])
-        ) {
-          this.useExpressMiddleware(args[0], args[1]);
-        } else if (args.length >= 2) {
-          const path = typeof args[0] === 'string' ? args[0] : '*';
-          const handlers = typeof args[0] === 'string' ? args.slice(1) : args;
-          // eslint-disable-next-line functional/no-loop-statements -- registers each handler in order
-          for (const handler of handlers) {
-            if (isExpressMiddleware(handler)) {
-              this.useExpressMiddleware(path, handler);
-            }
-          }
-        } else {
-          // Calls without a usable middleware argument are ignored.
-        }
-      },
-
-      get: (path, ...handlers) =>
-        registerRoute(this.get.bind(this), path, handlers),
-      post: (path, ...handlers) =>
-        registerRoute(this.post.bind(this), path, handlers),
-      put: (path, ...handlers) =>
-        registerRoute(this.put.bind(this), path, handlers),
-      delete: (path, ...handlers) =>
-        registerRoute(this.delete.bind(this), path, handlers),
-      patch: (path, ...handlers) =>
-        registerRoute(this.patch.bind(this), path, handlers),
-      options: (path, ...handlers) =>
-        registerRoute(this.options.bind(this), path, handlers),
-      head: (path, ...handlers) =>
-        registerRoute(this.head.bind(this), path, handlers),
-      all: (path, ...handlers) =>
-        registerRoute(this.all.bind(this), path, handlers),
-
-      set(key, value) {
-        // eslint-disable-next-line functional/immutable-data -- app.set, enable and disable write into the settings table that app.get reads
-        settings[key] = value;
-      },
-      enable(key) {
-        // eslint-disable-next-line functional/immutable-data -- app.set, enable and disable write into the settings table that app.get reads
-        settings[key] = true;
-      },
-      disable(key) {
-        // eslint-disable-next-line functional/immutable-data -- app.set, enable and disable write into the settings table that app.get reads
-        settings[key] = false;
-      },
-      enabled(key) {
-        return Boolean(settings[key]);
-      },
-      disabled(key) {
-        return !settings[key];
-      },
-    };
-
-    return app;
   }
 
   /**
