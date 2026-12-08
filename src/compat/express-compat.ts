@@ -900,7 +900,7 @@ export function createExpressResponse(
  * optional incoming `err`, and is tagged with `isExpressErrorMiddleware`
  * so the chain knows whether to feed it the propagated error.
  */
-export type WrappedExpressMiddleware = ((
+export type ExpressWrappedMiddleware = ((
   req: CloudflareRequest,
   res: CloudflareResponse,
   next: (err?: unknown) => void,
@@ -938,7 +938,7 @@ function hasErrorArity(
  */
 export function wrapExpressMiddleware(
   middleware: ExpressMiddleware | ExpressErrorMiddleware,
-): WrappedExpressMiddleware {
+): ExpressWrappedMiddleware {
   const isErrorMiddleware = hasErrorArity(middleware);
 
   const wrapped = async (

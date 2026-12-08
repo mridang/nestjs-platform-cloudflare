@@ -73,7 +73,7 @@ export type {
   HeaderValue,
   OptionalHeaderValue,
   SameSiteValue,
-  WrappedExpressMiddleware,
+  ExpressWrappedMiddleware,
 } from './compat/express-compat.js';
 
 export {
