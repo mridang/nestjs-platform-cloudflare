@@ -415,8 +415,6 @@ export interface FastifyLogger {
   debug(msg: string, ...args: unknown[]): void;
   /** Log at the `warn` level. */
   warn(msg: string, ...args: unknown[]): void;
-  /** Log at the `trace` level. */
-  trace(msg: string, ...args: unknown[]): void;
   /** Log at the `fatal` level. */
   fatal(msg: string, ...args: unknown[]): void;
 
@@ -780,7 +778,6 @@ export function createFastifyLogger(): FastifyLogger {
     error: createLogFn('error'),
     debug: createLogFn('debug'),
     warn: createLogFn('warn'),
-    trace: createLogFn('trace'),
     fatal: createLogFn('fatal'),
     child(bindings: Record<string, unknown>) {
       const prefix = Object.entries(bindings)
@@ -798,7 +795,6 @@ export function createFastifyLogger(): FastifyLogger {
         error: wrap('error'),
         debug: wrap('debug'),
         warn: wrap('warn'),
-        trace: wrap('trace'),
         fatal: wrap('fatal'),
       };
     },
