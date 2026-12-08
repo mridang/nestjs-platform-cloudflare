@@ -1840,7 +1840,7 @@ export class CloudflareAdapter extends AbstractHttpAdapter<
    * ```
    */
   public getRequestMethod(req: CloudflareRequest): string {
-    return req.method;
+    return this.normalizeMethod(req.method);
   }
 
   /**
@@ -2135,6 +2135,10 @@ export class CloudflareAdapter extends AbstractHttpAdapter<
    */
   public getType(): string {
     return 'fetch';
+  }
+
+  private normalizeMethod(method: string): string {
+    return method.toUpperCase();
   }
 
   /**
