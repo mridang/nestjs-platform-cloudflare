@@ -494,13 +494,15 @@ export function createFastifyRequest(
 /**
  * Build a Fastify-compatible reply wrapper over a {@link CloudflareResponse}.
  * @param cfRes - The adapter response to wrap.
+ * @param initialSerializer - Serializer used for `send()` until the app replaces it.
  * @returns A Fastify-shaped reply that writes through to `cfRes`.
  */
 export function createFastifyReply(
   cfRes: CloudflareResponse,
+  initialSerializer: (payload: unknown) => string = JSON.stringify,
 ): FastifyCompatReply {
   // eslint-disable-next-line functional/no-let -- replaced when the app installs a custom serializer
-  let serializer: (payload: unknown) => string = JSON.stringify;
+  let serializer: (payload: unknown) => string = initialSerializer;
   const startTime = Date.now();
 
   const reply: FastifyCompatReply = {
