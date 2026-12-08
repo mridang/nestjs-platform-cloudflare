@@ -792,3 +792,12 @@ export function createFastifyLogger(): FastifyLogger {
     },
   };
 }
+
+/**
+ * Check whether a value can be registered as a Fastify hook.
+ * @param value - The value to test.
+ * @returns `true` if the value is a function.
+ */
+export function isFastifyHook(value: unknown): value is FastifyHook {
+  return typeof value === 'function';
+}

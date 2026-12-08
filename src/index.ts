@@ -82,6 +82,7 @@ export {
   createFastifyRequest,
   createFastifyReply,
   createFastifyLogger,
+  isFastifyHook,
 } from './compat/fastify-compat.js';
 
 export type {
