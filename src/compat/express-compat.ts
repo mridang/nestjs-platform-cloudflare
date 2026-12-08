@@ -500,7 +500,7 @@ function serializeCookie(
 }
 
 /**
- * Build an Express-compatible request wrapper over a {@link CloudflareRequest}.
+ * Build an Express-compatible request object over a {@link CloudflareRequest}.
  * @param cfReq - The adapter request to wrap.
  * @returns An Express-shaped request that reads from `cfReq`.
  */
