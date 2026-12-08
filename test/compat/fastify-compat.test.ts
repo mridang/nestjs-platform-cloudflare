@@ -112,7 +112,7 @@ function mockResponse(): CloudflareResponse {
 
 describe('createFastifyRequest', () => {
   it('builds a Fastify-shaped request from a CloudflareRequest', () => {
-    const req = createFastifyRequest(mockRequest());
+    const req = createFastifyRequest(mockRequest(), 'req-test-1');
     expect(req.method).toBe('POST');
     expect(req.params).toEqual({ id: '7' });
     expect(req.body).toEqual({ name: 'gear' });

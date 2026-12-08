@@ -426,19 +426,6 @@ export interface FastifyLogger {
   child(bindings: Record<string, unknown>): FastifyLogger;
 }
 
-/** Monotonic counter backing {@link generateRequestId}. */
-// eslint-disable-next-line functional/no-let -- module-level counter that numbers request ids
-let requestIdCounter = 0;
-
-/**
- * Generate a unique-per-process request identifier.
- * @returns A request id of the form `req-<timestamp>-<counter>`.
- */
-function generateRequestId(): string {
-  requestIdCounter += 1;
-  return `req-${Date.now()}-${requestIdCounter}`;
-}
-
 /**
  * Convert native `Headers` into a plain object keyed by lower-cased header
  * name, collecting repeated headers into arrays.
@@ -473,15 +460,17 @@ function headersToObject(
 /**
  * Build a Fastify-compatible request wrapper over a {@link CloudflareRequest}.
  * @param cfReq - The adapter request to wrap.
+ * @param requestId - Identifier assigned to the Fastify request.
  * @returns A Fastify-shaped request that reads from `cfReq`.
  */
 export function createFastifyRequest(
   cfReq: CloudflareRequest,
+  requestId: string,
 ): FastifyCompatRequest {
   const headersObject = headersToObject(cfReq.headers);
 
   const req: FastifyCompatRequest = {
-    id: generateRequestId(),
+    id: requestId,
     // Shallow-copy so hooks/handlers can mutate without hitting a frozen
     // empty sentinel (object is not extensible).
     params: { ...cfReq.params },
@@ -684,7 +673,10 @@ export function wrapFastifyHook(
     cfRes: CloudflareResponse,
     next: () => void,
   ) => {
-    const fastifyReq = createFastifyRequest(cfReq);
+    const fastifyReq = createFastifyRequest(
+      cfReq,
+      `req-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    );
     const fastifyReply = createFastifyReply(cfRes);
 
     // eslint-disable-next-line functional/no-let -- set by the hook callback or by its return value

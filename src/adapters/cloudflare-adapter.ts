@@ -906,7 +906,10 @@ function buildRouteHandler(
   replyDecorators: Record<string, unknown>,
 ): Handler {
   return async (req, res) => {
-    const fastifyReq = createFastifyRequest(req);
+    const fastifyReq = createFastifyRequest(
+      req,
+      `req-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    );
     const fastifyReply = createFastifyReply(res);
 
     // eslint-disable-next-line functional/no-loop-statements -- copies the decorator values onto the request or reply one by one
