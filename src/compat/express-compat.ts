@@ -310,8 +310,6 @@ export interface ExpressCompatResponse {
 export interface CookieOptions {
   /** `Domain` attribute scoping the cookie to a host. */
   domain?: string;
-  /** Custom encoder applied to the cookie value. */
-  encode?: (value: string) => string;
   /** Absolute expiry date (`Expires` attribute). */
   expires?: Date;
   /** Whether to set the `HttpOnly` attribute. */
@@ -326,6 +324,8 @@ export interface CookieOptions {
   secure?: boolean;
   /** Whether the cookie should be signed. */
   signed?: boolean;
+  /** Custom encoder applied to the cookie value. */
+  encode?: (value: string) => string;
 }
 
 /**
