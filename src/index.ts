@@ -32,7 +32,7 @@
 
 export {
   CloudflareAdapter,
-  FetchAdapter,
+  FetchAdapter as FetchHttpAdapter,
 } from './adapters/cloudflare-adapter.js';
 export type {
   CloudflareRequest,
